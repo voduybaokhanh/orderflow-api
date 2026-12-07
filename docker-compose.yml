@@ -1,4 +1,4 @@
-# Cần file .env (copy từ .env.example). Chỉ API (8080) được publish ra host; SQL Server chỉ truy cập được trong network compose.
+# Cần file .env (copy từ .env.example). API (8080) và web (4200) được publish ra host; SQL Server chỉ truy cập được trong network compose.
 services:
   db:
     image: mcr.microsoft.com/mssql/server:2022-CU15-ubuntu-22.04
@@ -33,6 +33,18 @@ services:
       Jwt__ExpiryMinutes: ${Jwt__ExpiryMinutes:-60}
       Admin__Email: ${Admin__Email:-}
       Admin__Password: ${Admin__Password:-}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    build: ./web
+    ports:
+      - "4200:8080"   # Angular SPA; nginx proxies /api to the api service
+    depends_on:
+      - api
     logging:
       driver: json-file
       options:
