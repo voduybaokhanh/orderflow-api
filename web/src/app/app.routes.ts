@@ -7,5 +7,6 @@ export const routes: Routes = [
   { path: 'cart', title: 'Cart', loadComponent: () => import('./pages/cart.component').then(m => m.CartComponent) },
   { path: 'orders', title: 'My orders', canActivate: [authGuard], loadComponent: () => import('./pages/orders.component').then(m => m.OrdersComponent) },
   { path: 'orders/:id', title: 'Order', canActivate: [authGuard], loadComponent: () => import('./pages/order-detail.component').then(m => m.OrderDetailComponent) },
+  { path: 'admin', title: 'Admin', canActivate: [adminGuard], loadComponent: () => import('./pages/admin.component').then(m => m.AdminComponent) },
   { path: '**', redirectTo: '' },
 ];
