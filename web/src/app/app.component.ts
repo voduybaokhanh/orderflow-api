@@ -1,5 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
 import { AuthService } from './core/auth.service';
 import { CartService } from './core/cart.service';
 
@@ -11,11 +16,20 @@ import { CartService } from './core/cart.service';
     <header class="bar">
       <a routerLink="/" class="brand">OrderFlow</a>
       <nav aria-label="Main">
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Products</a>
-        <a routerLink="/cart" routerLinkActive="active">Cart ({{ cart.count() }})</a>
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >Products</a
+        >
+        <a routerLink="/cart" routerLinkActive="active"
+          >Cart ({{ cart.count() }})</a
+        >
         @if (auth.isLoggedIn()) {
           <a routerLink="/orders" routerLinkActive="active">My orders</a>
-          @if (auth.isAdmin()) { <a routerLink="/admin" routerLinkActive="active">Admin</a> }
+          @if (auth.isAdmin()) {
+            <a routerLink="/admin" routerLinkActive="active">Admin</a>
+          }
           <button type="button" class="link" (click)="logout()">Log out</button>
         } @else {
           <a routerLink="/login" routerLinkActive="active">Log in</a>
@@ -25,10 +39,31 @@ import { CartService } from './core/cart.service';
     <main><router-outlet /></main>
   `,
   styles: `
-    .bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: .75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface); }
-    .brand { font-weight: 700; color: var(--text); text-decoration: none; }
-    nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
-    nav a.active { font-weight: 600; text-decoration: underline; }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    nav a.active {
+      font-weight: 600;
+      text-decoration: underline;
+    }
   `,
 })
 export class AppComponent {

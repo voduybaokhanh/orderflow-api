@@ -13,23 +13,56 @@ import { AlertComponent } from '../shared/alert.component';
   imports: [DatePipe, DecimalPipe, RouterLink, AlertComponent],
   template: `
     <p><a routerLink="/orders">← My orders</a></p>
-    @if (error()) { <app-alert kind="error">{{ error() }}</app-alert> }
-    @if (loading()) { <app-alert>Loading order…</app-alert> }
+    @if (error()) {
+      <app-alert kind="error">{{ error() }}</app-alert>
+    }
+    @if (loading()) {
+      <app-alert>Loading order…</app-alert>
+    }
     @if (order(); as o) {
-      <h1>Order <code>{{ o.id.slice(0, 8) }}</code></h1>
-      <p>Placed {{ o.createdAtUtc | date: 'medium' }} · Status: <strong [class.bad]="o.status === 'Cancelled'">{{ o.status }}</strong></p>
+      <h1>
+        Order <code>{{ o.id.slice(0, 8) }}</code>
+      </h1>
+      <p>
+        Placed {{ o.createdAtUtc | date: 'medium' }} · Status:
+        <strong [class.bad]="o.status === 'Cancelled'">{{ o.status }}</strong>
+      </p>
       <table>
-        <thead><tr><th>Product id</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Subtotal</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Product id</th>
+            <th class="num">Qty</th>
+            <th class="num">Unit price</th>
+            <th class="num">Subtotal</th>
+          </tr>
+        </thead>
         <tbody>
           @for (l of o.items; track l.productId) {
-            <tr><td><code>{{ l.productId.slice(0, 8) }}</code></td><td class="num">{{ l.quantity }}</td>
-                <td class="num">{{ l.unitPrice | number: '1.2-2' }}</td><td class="num">{{ l.unitPrice * l.quantity | number: '1.2-2' }}</td></tr>
+            <tr>
+              <td>
+                <code>{{ l.productId.slice(0, 8) }}</code>
+              </td>
+              <td class="num">{{ l.quantity }}</td>
+              <td class="num">{{ l.unitPrice | number: '1.2-2' }}</td>
+              <td class="num">
+                {{ l.unitPrice * l.quantity | number: '1.2-2' }}
+              </td>
+            </tr>
           }
         </tbody>
-        <tfoot><tr><th colspan="3" scope="row">Total</th><td class="num"><strong>{{ o.total | number: '1.2-2' }}</strong></td></tr></tfoot>
+        <tfoot>
+          <tr>
+            <th colspan="3" scope="row">Total</th>
+            <td class="num">
+              <strong>{{ o.total | number: '1.2-2' }}</strong>
+            </td>
+          </tr>
+        </tfoot>
       </table>
       @if (o.status === 'Confirmed') {
-        <button type="button" (click)="cancel()" [disabled]="busy()">{{ busy() ? 'Cancelling…' : 'Cancel order' }}</button>
+        <button type="button" (click)="cancel()" [disabled]="busy()">
+          {{ busy() ? 'Cancelling…' : 'Cancel order' }}
+        </button>
       }
     }
   `,

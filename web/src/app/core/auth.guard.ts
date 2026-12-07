@@ -4,7 +4,12 @@ import { AuthService } from './auth.service';
 
 export const authGuard: CanActivateFn = (_route, state) => {
   const auth = inject(AuthService);
-  return auth.isLoggedIn() || inject(Router).createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
+  return (
+    auth.isLoggedIn() ||
+    inject(Router).createUrlTree(['/login'], {
+      queryParams: { returnUrl: state.url },
+    })
+  );
 };
 
 // Chỉ để ẩn UI: quyền thật do API kiểm (403 nếu không phải Admin).

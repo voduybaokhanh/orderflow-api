@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { AuthService, decodeJwt } from './auth.service';
 
 const ROLE = 'http://schemas.microsoft.com/ws/2008/06/identity/claims/role';
-const jwt = (payload: object) => `h.${btoa(JSON.stringify(payload)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_')}.s`;
+const jwt = (payload: object) =>
+  `h.${btoa(JSON.stringify(payload)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_')}.s`;
 const future = () => Math.floor(Date.now() / 1000) + 3600;
 
 describe('AuthService', () => {

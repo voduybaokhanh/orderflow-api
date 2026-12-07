@@ -6,9 +6,13 @@ services:
       ACCEPT_EULA: "Y"
       MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD in .env}
     volumes:
-      - sqldata:/var/opt/mssql   # dữ liệu DB, giữ qua các lần `docker compose down`
+      - sqldata:/var/opt/mssql # dữ liệu DB, giữ qua các lần `docker compose down`
     healthcheck:
-      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      test:
+        [
+          "CMD-SHELL",
+          '/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q ''SELECT 1'' -b -o /dev/null',
+        ]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -42,7 +46,7 @@ services:
   web:
     build: ./web
     ports:
-      - "4200:8080"   # Angular SPA; nginx proxies /api to the api service
+      - "4200:8080" # Angular SPA; nginx proxies /api to the api service
     depends_on:
       - api
     logging:

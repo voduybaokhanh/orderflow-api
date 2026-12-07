@@ -42,18 +42,18 @@ erDiagram
 
 ## Endpoints
 
-| Method | Path | Auth | Result |
-| --- | --- | --- | --- |
-| POST | `/api/auth/register` | none | 201 token, 409 if email exists |
-| POST | `/api/auth/login` | none | 200 token, 401 bad credentials |
-| GET | `/api/products?page=&pageSize=` | none | paged product list |
-| GET | `/api/products/{id}` | none | 200 / 404 |
-| POST | `/api/products` | Admin | 201, 409 if SKU exists, 403 non-admin |
-| POST | `/api/orders` | User | 201, 400 invalid, 404 unknown product, 409 not enough stock |
-| GET | `/api/orders` | User | my orders |
-| GET | `/api/orders/{id}` | owner or Admin | 200 / 404 |
-| POST | `/api/orders/{id}/cancel` | owner or Admin | 200 and stock restored, 409 if already cancelled |
-| GET | `/health` | none | 200 |
+| Method | Path                            | Auth           | Result                                                      |
+| ------ | ------------------------------- | -------------- | ----------------------------------------------------------- |
+| POST   | `/api/auth/register`            | none           | 201 token, 409 if email exists                              |
+| POST   | `/api/auth/login`               | none           | 200 token, 401 bad credentials                              |
+| GET    | `/api/products?page=&pageSize=` | none           | paged product list                                          |
+| GET    | `/api/products/{id}`            | none           | 200 / 404                                                   |
+| POST   | `/api/products`                 | Admin          | 201, 409 if SKU exists, 403 non-admin                       |
+| POST   | `/api/orders`                   | User           | 201, 400 invalid, 404 unknown product, 409 not enough stock |
+| GET    | `/api/orders`                   | User           | my orders                                                   |
+| GET    | `/api/orders/{id}`              | owner or Admin | 200 / 404                                                   |
+| POST   | `/api/orders/{id}/cancel`       | owner or Admin | 200 and stock restored, 409 if already cancelled            |
+| GET    | `/health`                       | none           | 200                                                         |
 
 Errors are RFC 7807 `ProblemDetails` JSON with a `traceId` extension.
 

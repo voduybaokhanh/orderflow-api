@@ -13,12 +13,23 @@ import { AlertComponent } from '../shared/alert.component';
   imports: [DatePipe, DecimalPipe, RouterLink, AlertComponent],
   template: `
     <h1>My orders</h1>
-    @if (error()) { <app-alert kind="error">{{ error() }}</app-alert> }
-    @if (loading()) { <app-alert>Loading orders…</app-alert> }
-    @else if (orders().length === 0 && !error()) { <app-alert>No orders yet. <a routerLink="/">Start shopping</a></app-alert> }
-    @else {
+    @if (error()) {
+      <app-alert kind="error">{{ error() }}</app-alert>
+    }
+    @if (loading()) {
+      <app-alert>Loading orders…</app-alert>
+    } @else if (orders().length === 0 && !error()) {
+      <app-alert>No orders yet. <a routerLink="/">Start shopping</a></app-alert>
+    } @else {
       <table>
-        <thead><tr><th>Placed</th><th>Status</th><th class="num">Total</th><th><span class="sr">Details</span></th></tr></thead>
+        <thead>
+          <tr>
+            <th>Placed</th>
+            <th>Status</th>
+            <th class="num">Total</th>
+            <th><span class="sr">Details</span></th>
+          </tr>
+        </thead>
         <tbody>
           @for (o of orders(); track o.id) {
             <tr>

@@ -2,7 +2,13 @@ import { TestBed } from '@angular/core/testing';
 import { CartService } from './cart.service';
 import { Product } from './models';
 
-const p = (id: string, price: number): Product => ({ id, sku: `SKU-${id}`, name: `P${id}`, price, stock: 10 });
+const p = (id: string, price: number): Product => ({
+  id,
+  sku: `SKU-${id}`,
+  name: `P${id}`,
+  price,
+  stock: 10,
+});
 
 describe('CartService', () => {
   beforeEach(() => localStorage.clear());

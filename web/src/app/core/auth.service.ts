@@ -1,14 +1,20 @@
 import { Injectable, computed, signal } from '@angular/core';
 
 const KEY = 'orderflow.token';
-const ROLE_CLAIM = 'http://schemas.microsoft.com/ws/2008/06/identity/claims/role';
+const ROLE_CLAIM =
+  'http://schemas.microsoft.com/ws/2008/06/identity/claims/role';
 
-interface JwtPayload { exp?: number; [ROLE_CLAIM]?: string | string[]; }
+interface JwtPayload {
+  exp?: number;
+  [ROLE_CLAIM]?: string | string[];
+}
 
 export function decodeJwt(token: string): JwtPayload | null {
   try {
     const b64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-    return JSON.parse(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4))) as JwtPayload;
+    return JSON.parse(
+      atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4)),
+    ) as JwtPayload;
   } catch {
     return null;
   }
@@ -26,12 +32,20 @@ export class AuthService {
 
   setToken(token: string) {
     this._token.set(token);
-    try { localStorage.setItem(KEY, token); } catch { /* storage bị chặn: vẫn đăng nhập được trong phiên này */ }
+    try {
+      localStorage.setItem(KEY, token);
+    } catch {
+      /* storage bị chặn: vẫn đăng nhập được trong phiên này */
+    }
   }
 
   logout() {
     this._token.set(null);
-    try { localStorage.removeItem(KEY); } catch { /* không có gì để xoá */ }
+    try {
+      localStorage.removeItem(KEY);
+    } catch {
+      /* không có gì để xoá */
+    }
   }
 
   // Token hết hạn thì coi như chưa đăng nhập, khỏi gửi lên rồi nhận 401.
